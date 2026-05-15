@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Spree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" id="navbar" style="display:none">
+  <h2 onclick="show('home')">Course Spree</h2>
+  <div class="links">
+    <a href="#" onclick="show('home')">Home</a>
+    <a href="#" onclick="show('catalog')">Courses</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search courses">
+    <button onclick="doSearch()">Search</button>
+  </div>
+  <div id="navRight"></div>
+</div>
+
+<!-- AUTH PAGE -->
+<div id="page-auth">
+  <div class="auth-box">
+    <h2>Course Spree</h2>
+    <div class="auth-tabs">
+      <button id="tab-login" class="tab active" onclick="switchTab('login')">Login</button>
+      <button id="tab-register" class="tab" onclick="switchTab('register')">Register</button>
+    </div>
+    <div id="form-login">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter email"><span class="error" id="loginEmailErr"></span></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password"><span class="error" id="loginPassErr"></span></div>
+      <button class="submit-btn" onclick="doLogin()">Login</button>
+    </div>
+    <div id="form-register" style="display:none">
+      <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="Your name"><span class="error" id="regNameErr"></span></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="Enter email"><span class="error" id="regEmailErr"></span></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPass" placeholder="Min 6 characters"><span class="error" id="regPassErr"></span></div>
+      <div class="form-group"><label>Confirm Password</label><input type="password" id="regConfirm" placeholder="Re-enter password"><span class="error" id="regConfirmErr"></span></div>
+      <button class="submit-btn" onclick="doRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page" style="display:none">
+  <div class="about">
+    <p>Course Spree is an online learning platform for practical and affordable courses.</p>
+    <p>We make learning easy, fast, and convenient for everyone.</p>
+  </div>
+  <div class="cards" id="homeCards"></div>
+</div>
+
+<!-- CATALOG PAGE -->
+<div id="page-catalog" class="page" style="display:none">
+  <div class="about"><p><strong>All Courses</strong> — Browse our full catalog below.</p></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCourses('all',this)">All</button>
+    <button class="filter-btn" onclick="filterCourses('web',this)">Web Dev</button>
+    <button class="filter-btn" onclick="filterCourses('programming',this)">Programming</button>
+    <button class="filter-btn" onclick="filterCourses('frontend',this)">Frontend</button>
+    <button class="filter-btn" onclick="filterCourses('data',this)">Data</button>
+  </div>
+  <div class="cards" id="catalogCards"></div>
+</div>
+
+<!-- CART PAGE -->
+<div id="page-cart" class="page" style="display:none">
+  <div class="about" style="display:flex;justify-content:space-between;align-items:center">
+    <p><strong>My Carts</strong> — You can have multiple saved carts.</p>
+    <button onclick="addNewCart()">+ New Cart</button>
+  </div>
+  <div class="cart-tabs-bar"><div id="cartTabs"></div></div>
+  <div id="cartContent"></div>
+</div>
+
+<script>
+var courses=[
+  {id:1,title:'HTML Basics',      cat:'web',         price:2499,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmUNmv5o3RyxrDChISZvqb5fG9nxsTQVTxPg&s',desc:'Learn website structure.'},
+  {id:2,title:'CSS Styling',      cat:'web',         price:1799,img:'https://colorlib.com/wp/wp-content/uploads/sites/2/creative-css3-tutorials.jpg',               desc:'Design beautiful pages.'},
+  {id:3,title:'JavaScript',       cat:'web',         price:2199,img:'https://read.learnyard.com/content/images/2024/07/logo.png',                                   desc:'Make websites interactive.'},
+  {id:4,title:'Python Basics',    cat:'programming', price:2899,img:'https://bitskingdom.sfo3.cdn.digitaloceanspaces.com/2024/09/Why-Python-Heres-Why-1024x576.webp',desc:'Start programming easily.'},
+  {id:5,title:'React Fundamentals',cat:'frontend',   price:1599,img:'https://framerusercontent.com/images/N0xefN2fE6CCF4G2YhAg5exTHX8.png',                       desc:'Build modern interfaces.'},
+  {id:6,title:'Database Basics',  cat:'data',        price:2299,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKxlzCZyg80bMRoro3pdg87B6m54ZUVINvAA&s',desc:'Manage data efficiently.'}
+];
+var users=[], carts=[{name:'Cart 1',items:[]}], activeCart=0;
+
+function switchTab(t){
+  document.getElementById('form-login').style.display    = t==='login'    ?'block':'none';
+  document.getElementById('form-register').style.display = t==='register' ?'block':'none';
+  document.getElementById('tab-login').classList.toggle('active',    t==='login');
+  document.getElementById('tab-register').classList.toggle('active', t==='register');
+}
+
+function show(name){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page-'+name).style.display='block';
+  if(name==='home')    renderCards('homeCards',courses);
+  if(name==='catalog') renderCards('catalogCards',courses);
+  if(name==='cart')    renderCartPage();
+}
+
+function enterSite(u){
+  document.getElementById('page-auth').style.display='none';
+  document.getElementById('navbar').style.display='flex';
+  document.getElementById('navRight').innerHTML=
+    '<span>Hi, '+u+'</span>'+
+    '<button onclick="doLogout()">Logout</button>'+
+    '<button onclick="show(\'cart\')">Cart (<span id="cartCount">0</span>)</button>';
+  show('home');
+}
+
+function renderCards(id,list){
+  document.getElementById(id).innerHTML=list.length
+    ?list.map(c=>
+      '<div class="card">'+
+      '<img src="'+c.img+'" onerror="this.style.display=\'none\'">'+
+      '<h3>'+c.title+'</h3><p class="price">&#8377;'+c.price.toLocaleString()+'</p><p>'+c.desc+'</p>'+
+      '<button onclick="addToCart('+c.id+')">'+(cartHas(c.id)?'Added ✓':'Enroll')+'</button>'+
+      '</div>').join('')
+    :'<p style="padding:20px">No courses found.</p>';
+}
+
+function cartHas(id){ return carts[activeCart].items.some(i=>i.course.id===id); }
+function totalAll(){ return carts.reduce((s,c)=>s+c.items.reduce((a,i)=>a+i.qty,0),0); }
+function updateCount(){ var el=document.getElementById('cartCount'); if(el) el.textContent=totalAll(); }
+
+function addToCart(id){
+  if(cartHas(id)){alert('Already in '+carts[activeCart].name+'!');return;}
+  carts[activeCart].items.push({course:courses.find(c=>c.id===id),qty:1});
+  updateCount(); renderCards('homeCards',courses); renderCards('catalogCards',courses);
+  alert('Added to '+carts[activeCart].name+'!');
+}
+
+function addNewCart(){ carts.push({name:'Cart '+(carts.length+1),items:[]}); activeCart=carts.length-1; renderCartPage(); }
+
+function switchCart(i){ activeCart=i; renderCartPage(); renderCards('homeCards',courses); renderCards('catalogCards',courses); }
+
+function deleteCart(i){
+  if(carts.length===1){alert('Need at least one cart.');return;}
+  carts.splice(i,1); if(activeCart>=carts.length) activeCart=carts.length-1;
+  updateCount(); renderCartPage(); renderCards('homeCards',courses); renderCards('catalogCards',courses);
+}
+
+function changeQty(id,d){
+  var item=carts[activeCart].items.find(i=>i.course.id===id);
+  if(item){item.qty=Math.max(1,item.qty+d);updateCount();renderCartPage();}
+}
+
+function removeItem(id){
+  carts[activeCart].items=carts[activeCart].items.filter(i=>i.course.id!==id);
+  updateCount();renderCartPage();renderCards('homeCards',courses);renderCards('catalogCards',courses);
+}
+
+function renderCartPage(){
+  document.getElementById('cartTabs').innerHTML=carts.map((c,i)=>
+    '<button class="cart-tab'+(i===activeCart?' active':'')+'" onclick="switchCart('+i+')">'+
+    c.name+' ('+c.items.reduce((s,x)=>s+x.qty,0)+')'+
+    (carts.length>1?' <span class="del-cart" onclick="event.stopPropagation();deleteCart('+i+')">✕</span>':'')+
+    '</button>').join('');
+
+  var items=carts[activeCart].items, div=document.getElementById('cartContent');
+  if(!items.length){div.innerHTML='<div class="about"><p>'+carts[activeCart].name+' is empty. <a href="#" onclick="show(\'catalog\')">Browse courses</a></p></div>';return;}
+  var total=0;
+  div.innerHTML='<div class="cart-list">'+items.map(item=>{
+    var sub=item.course.price*item.qty; total+=sub;
+    return '<div class="cart-item">'+
+      '<img src="'+item.course.img+'" onerror="this.style.display=\'none\'">'+
+      '<div class="cart-item-info"><h3>'+item.course.title+'</h3><p>'+item.course.desc+'</p><p class="price">&#8377;'+item.course.price.toLocaleString()+' each</p></div>'+
+      '<div class="cart-item-actions">'+
+        '<button onclick="changeQty('+item.course.id+',-1)">-</button>'+
+        '<span>'+item.qty+'</span>'+
+        '<button onclick="changeQty('+item.course.id+',1)">+</button>'+
+        '<p class="price">&#8377;'+sub.toLocaleString()+'</p>'+
+        '<button onclick="removeItem('+item.course.id+')">Remove</button>'+
+      '</div></div>';
+  }).join('')+'</div>'+
+  '<div class="cart-summary"><p>Items: '+items.length+'</p><p>Total: <strong>&#8377;'+total.toLocaleString()+'</strong></p>'+
+  '<button class="submit-btn" onclick="alert(\'Order placed from '+carts[activeCart].name+'! Thank you.\')">Checkout</button></div>';
+}
+
+function filterCourses(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards('catalogCards',cat==='all'?courses:courses.filter(c=>c.cat===cat));
+}
+
+function doSearch(){
+  var val=document.getElementById('searchInput').value.toLowerCase().trim();
+  show('catalog');
+  setTimeout(()=>renderCards('catalogCards',val?courses.filter(c=>c.title.toLowerCase().includes(val)):courses),10);
+}
+
+function doLogin(){
+  var e=document.getElementById('loginEmail').value.trim(), p=document.getElementById('loginPass').value;
+  document.getElementById('loginEmailErr').textContent=''; document.getElementById('loginPassErr').textContent='';
+  if(!e||!e.includes('@')){document.getElementById('loginEmailErr').textContent='Enter a valid email.';return;}
+  if(p.length<6){document.getElementById('loginPassErr').textContent='Min 6 characters.';return;}
+  var user=users.find(u=>u.email===e&&u.pass===p);
+  if(!user){document.getElementById('loginPassErr').textContent='Email or password is incorrect.';return;}
+  enterSite(user.name);
+}
+
+function doRegister(){
+  var n=document.getElementById('regName').value.trim(), e=document.getElementById('regEmail').value.trim(),
+      p=document.getElementById('regPass').value, c=document.getElementById('regConfirm').value;
+  ['regNameErr','regEmailErr','regPassErr','regConfirmErr'].forEach(id=>document.getElementById(id).textContent='');
+  var ok=true;
+  if(!n){document.getElementById('regNameErr').textContent='Name required.';ok=false;}
+  if(!e||!e.includes('@')){document.getElementById('regEmailErr').textContent='Valid email required.';ok=false;}
+  if(p.length<6){document.getElementById('regPassErr').textContent='Min 6 characters.';ok=false;}
+  if(p!==c){document.getElementById('regConfirmErr').textContent='Passwords do not match.';ok=false;}
+  if(!ok)return;
+  if(users.find(u=>u.email===e)){document.getElementById('regEmailErr').textContent='Email already registered.';return;}
+  users.push({name:n,email:e,pass:p}); alert('Account created! Please login.'); switchTab('login');
+}
+
+function doLogout(){
+  document.getElementById('navbar').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page-auth').style.display='block';
+  carts=[{name:'Cart 1',items:[]}]; activeCart=0; switchTab('login');
+}
+</script>
+</body>
+</html>

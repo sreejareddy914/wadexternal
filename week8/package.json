@@ -1,0 +1,17 @@
+{
+    "name": "week8",
+    "version": "1.0.0",
+    "main": "app.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "cookie-parser": "^1.4.7",
+        "express": "^5.2.1",
+        "express-session": "^1.19.0"
+    },
+    "description": "(base) sreejareddy@Sreejas-MacBook-Air wad % cd week8 (base) sreejareddy@Sreejas-MacBook-Air week8 % npm init -y (base) sreejareddy@Sreejas-MacBook-Air week8 % npm install express express-session cookie-parser (base) sreejareddy@Sreejas-MacBook-Air week8 % node app.js"
+}

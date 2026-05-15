@@ -1,0 +1,27 @@
+(base) sreejareddy@Sreejas-MacBook-Air wad % cd week11
+(base) sreejareddy@Sreejas-MacBook-Air week11 % npm init -y   
+npm install express jsonwebtoken
+(base) sreejareddy@Sreejas-MacBook-Air week11 % node server.js
+
+post   /register   (http://localhost:3000/register)  
+{
+    "username":"vasavi",
+    "password":"vasu"
+}
+post   /login     (http://localhost:3000/login)
+{
+    "username":"vasavi",
+    "password":"vasu"
+}
+
+post   /login      authorization -bearer token
+get    /students   successful
+get    /students without auth    no token provided
+
+example:
+   { 
+        "rollno": "101",
+        "name": "harini",
+        "section": "A",
+        "branch": "CSE"
+    }

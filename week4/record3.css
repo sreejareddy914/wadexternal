@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 700px;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+h1 { margin-bottom: 20px; color: #333; }
+
+/* Mode Toggle */
+.mode-toggle { margin-bottom: 20px; }
+
+.mode-toggle button {
+    padding: 8px 20px;
+    border: 1px solid #ccc;
+    background: white;
+    color: #333; 
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.mode-toggle button:first-child { border-radius: 8px 0 0 8px; }
+.mode-toggle button:last-child  { border-radius: 0 8px 8px 0; border-left: none; }
+.mode-toggle button.active { background: #4a90e2; color: white; border-color: #4a90e2; }
+
+/* Search */
+.search-box {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #4a90e2;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover { background-color: #357abd; }
+
+.vs {
+    font-weight: bold;
+    color: #999;
+    font-size: 14px;
+}
+
+/* Cards */
+#cardsWrapper {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.weather-card {
+    flex: 1;
+    min-width: 200px;
+    border-radius: 12px;
+    padding: 16px;
+    background: #f9fbff;
+    border: 2px solid transparent;
+}
+
+#cardA { border-color: #4a90e2; }
+#cardB { border-color: #e2844a; }
+
+#weatherIconA, #weatherIconB { width: 80px; margin: 10px 0; }
+
+#temperatureA { font-size: 28px; margin: 5px 0; color: #4a90e2; }
+#temperatureB { font-size: 28px; margin: 5px 0; color: #e2844a; }
+
+.details p { margin: 4px 0; color: #555; font-size: 14px; }
+
+h2 { margin: 4px 0; color: #333; font-size: 18px; }
+p  { margin: 4px 0; color: #666; }
+
+canvas {
+    background: #f9fbff;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.hidden { display: none !important; }

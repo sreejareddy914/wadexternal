@@ -1,0 +1,17 @@
+open live server for bookstore_xsd.xml
+make sure the url is "http://127.0.0.1:5500/week6/bookstore_xsd.xml"
+
+change the year to some text like 'hii'
+again reopen it shows the year in char only i.e,the xml is still valid acc to dld becoz dld only checks the structure of elements but it becomes invalid acc to xsd becoz xsd checks data types and the year element must be and integer
+ex:
+ <title>Harry Potter and the Sorcerer's Stone</title>
+        <author>J.K. Rowling</author>
+        <year>hii</year>
+        <price>700</price>
+
+ DTD validates only the structure of XML elements, so `<year>hii</year>` is still valid in DTD because it treats data as text (`#PCDATA`).
+
+ XSD also validates data types, so `<year>hii</year>` becomes invalid because `year` is defined as `xs:integer`.
+        
+To check XSD validation, install the "XML by Red Hat" extension in VS Code and change the year to text — it will show a validation red underline.
+        

@@ -1,0 +1,31 @@
+HOW TO RUN
+(server.js)
+cd week9
+node server.js
+
+EXPECTED OUTPUT
+Server is running at http://localhost:3000
+A request was received by the server
+Response has been sent to client
+
+in browser
+==== Custom Node.js Server ====
+System Information:
+Platform: darwin
+Architecture: arm64
+...
+
+Request URL: /
+Request Method: GET
+
+HOW TO RUN (JAVA VALIDATION)
+(XMLValidation.java)
+cd week9
+javac XMLValidator.java
+java XMLValidator
+
+Java output
+XML is valid against XSD
+
+
+

@@ -1,0 +1,5 @@
+Npx create-react-app todoapp
+
+cd todoapp
+npm install
+npm start

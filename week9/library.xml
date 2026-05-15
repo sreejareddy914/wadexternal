@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<library>
+    <book>
+        <title>Java Programming</title>
+        <author>James Gosling</author>
+        <year>1995</year>
+    </book>
+    <book>
+        <title>Python Basics</title>
+        <author>Guido van Rossum</author>
+        <year>1991</year>
+    </book>
+</library>

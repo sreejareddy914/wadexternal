@@ -1,0 +1,8 @@
+npx create-react-app studentmanagement
+
+
+cd studentmanagement
+npm install
+npm start
+
+change app.js and app.css

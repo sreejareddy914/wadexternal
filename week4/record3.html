@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="record3.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Weather Dashboard</h1>
+
+    <div class="mode-toggle">
+        <button class="active" onclick="setMode('single',this)">Single City</button>
+        <button onclick="setMode('compare',this)">Compare Cities</button>
+    </div>
+
+    <div class="search-box" id="singleSearch">
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="search-box hidden" id="compareSearch">
+        <input type="text" id="cityA" placeholder="City A">
+        <span class="vs">VS</span>
+        <input type="text" id="cityB" placeholder="City B">
+        <button id="compareBtn">Compare</button>
+    </div>
+
+    <div id="cardsWrapper">
+        <div class="weather-card" id="cardA">
+            <h2 id="cityNameA"></h2>
+            <img id="weatherIconA" src="" alt="">
+            <h3 id="temperatureA"></h3>
+            <p id="descriptionA"></p>
+            <div class="details">
+                <p id="humidityA"></p>
+                <p id="pressureA"></p>
+                <p id="sunriseA"></p>
+                <p id="sunsetA"></p>
+            </div>
+        </div>
+
+        <div class="weather-card hidden" id="cardB">
+            <h2 id="cityNameB"></h2>
+            <img id="weatherIconB" src="" alt="">
+            <h3 id="temperatureB"></h3>
+            <p id="descriptionB"></p>
+            <div class="details">
+                <p id="humidityB"></p>
+                <p id="pressureB"></p>
+                <p id="sunriseB"></p>
+                <p id="sunsetB"></p>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="chartCanvas"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="record3.js"></script>
+
+</body>
+</html>

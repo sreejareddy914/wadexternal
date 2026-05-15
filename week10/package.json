@@ -1,0 +1,16 @@
+{
+  "name": "week10",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "cd week10 npm init -y    npm install express node server.js post      /students get       /studnets get single student   /students/2 put     /students/2   {\"name\":\"Ravi\"}             delete    /students/4",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

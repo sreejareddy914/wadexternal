@@ -1,0 +1,6 @@
+(base) sreejareddy@Sreejas-MacBook-Air wad % cd week8
+(base) sreejareddy@Sreejas-MacBook-Air week8 % npm init -y
+(base) sreejareddy@Sreejas-MacBook-Air week8 % npm install express express-session cookie-parser
+(base) sreejareddy@Sreejas-MacBook-Air week8 % node app.js
+
+of terminal after running 2nd 3rd cmd and the browser (local host, session, go back).

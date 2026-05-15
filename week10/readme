@@ -1,0 +1,18 @@
+cd week10
+npm init -y   
+npm install express
+node server.js
+post      /students
+get       /studnets
+get single student   /students/2
+put     /students/2   {"name":"Ravi"}            
+delete    /students/4
+  
+
+  example:
+   { 
+        "rollno": "101",
+        "name": "harini",
+        "section": "A",
+        "branch": "CSE"
+    }
